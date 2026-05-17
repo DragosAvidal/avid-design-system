@@ -1,0 +1,174 @@
+/* ============================================================
+   AVID DIGITAL — Design Tokens
+   Dual-mode (dark = primary). Brand signature: AVID Orange #F46049
+   Fonts: Plus Jakarta Sans / Inter / JetBrains Mono (Google Fonts)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap');
+
+:root {
+  /* ---- Brand signature (mode-independent) ---- */
+  --avid-orange:        #F46049;
+  --avid-orange-hover:  #E6930D;
+
+  /* ---- Dark Mode (PRIMARY) ---- */
+  --bg:                 #0A0A0F;
+  --surface:            #151520;
+  --surface-elevated:   #1E1A28;
+  --accent-primary:     #F46049;
+  --accent-secondary:   #4D9BFF;
+  --accent-tertiary:    #C77DFF;
+  --text-primary:       #F0ECE6;
+  --text-secondary:     #9B96A0;
+  --border:             #2A2535;
+
+  /* ---- Gradients ---- */
+  --gradient-brain:     linear-gradient(135deg, #2B7DE9 0%, #814AC8 100%);
+  --gradient-warm:      linear-gradient(135deg, #F46049 0%, #E6930D 100%);
+  --gradient-dark-hero: linear-gradient(135deg, #0A0A0F 0%, #1E1A28 100%);
+
+  /* ---- Typography ---- */
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --font-print-heading: 'Source Sans 3', sans-serif;
+  --font-print-body:    'Source Serif 4', serif;
+
+  /* ---- Type scale (web) ---- */
+  --fs-h1: 56px;  --fs-h2: 36px;  --fs-h3: 24px;
+  --fs-body: 16px; --fs-small: 14px; --fs-kicker: 13px;
+  --tracking-h1: -0.02em;
+  --tracking-kicker: 0.18em;
+
+  /* ---- Spacing & radius ---- */
+  --space-xs: 8px;  --space-sm: 16px; --space-md: 24px;
+  --space-lg: 40px; --space-xl: 64px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --btn-radius: 24px;
+}
+
+/* ---- Light Mode override ---- */
+[data-theme="light"] {
+  --bg:               #FFFAF5;
+  --surface:          #FFF3E8;
+  --surface-elevated: #FFFFFF;
+  --accent-primary:   #F46049;
+  --accent-secondary: #2B7DE9;
+  --accent-tertiary:  #814AC8;
+  --text-primary:     #1A1A1A;
+  --text-secondary:   #5C574F;
+  --border:           #E8E0D4;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  font-weight: 800;
+  line-height: 1.1;
+}
+h1 { font-size: var(--fs-h1); letter-spacing: var(--tracking-h1); }
+h2 { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: var(--fs-h3); font-weight: 600; }
+
+/* one key word in a headline */
+.headline-accent { color: var(--accent-primary); }
+
+/* ============================================================
+   Signature components
+   ============================================================ */
+
+/* Kicker / eyebrow — the #1 brand motif */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-kicker);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.kicker .label { color: var(--accent-primary); }
+.kicker .tick {
+  flex: 0 0 32px; height: 1px; background: var(--border);
+}
+
+/* Card — Slate with 3px orange left border */
+.card {
+  background: var(--surface);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+  transition: background 0.2s ease;
+}
+.card:hover { background: var(--surface-elevated); }
+
+/* Pill / badge */
+.pill {
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+}
+
+/* Solid accent block (timers, key stat callout) */
+.accent-block {
+  background: var(--accent-primary);
+  color: #1A1A1A;
+  font-family: var(--font-mono);
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+}
+
+/* Numbered circle */
+.num-circle {
+  font-family: var(--font-mono);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  border: 1px solid var(--accent-primary);
+  border-radius: 50%;
+  color: var(--accent-primary);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  border-radius: var(--btn-radius);
+  padding: 14px 32px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+.btn-primary   { background: var(--accent-primary); color: #FFFFFF; }
+.btn-primary:hover   { background: var(--avid-orange-hover); }
+.btn-secondary { background: transparent; color: var(--accent-primary);
+                 border: 1px solid var(--accent-primary); }
+.btn-secondary:hover { background: var(--surface-elevated); }
+.btn-ghost     { background: transparent; color: var(--text-primary); }
+.btn-ghost:hover     { background: var(--surface); }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); border: none; }
